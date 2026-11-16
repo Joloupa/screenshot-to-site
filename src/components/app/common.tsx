@@ -92,20 +92,19 @@ export function LevelBadge({ level }: { level: LogLevel }) {
   );
 }
 
+const PLATFORM_TEXT: Record<PlatformType, string> = {
+  instagram: "bg-instagram-gradient text-overlay-foreground",
+  youtube: "bg-brand-youtube text-overlay-foreground",
+  tiktok: "bg-brand-tiktok text-background",
+  shopee: "bg-brand-shopee text-overlay-foreground",
+  mercadolivre: "bg-brand-mercadolivre text-warning-foreground",
+  amazon: "bg-brand-amazon text-warning-foreground",
+};
+
 export function PlatformMark({ platform, className }: { platform: PlatformType; className?: string }) {
-  const m = PLATFORM_META[platform];
-  const isDarkText = platform === "mercadolivre" || platform === "amazon" || platform === "tiktok";
   return (
-    <div
-      className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-lg font-display text-xs font-bold",
-        platform === "instagram" ? "bg-instagram-gradient text-overlay-foreground" : m.color,
-        platform !== "instagram" && (isDarkText ? "text-background" : "text-overlay-foreground"),
-        platform === "mercadolivre" || platform === "amazon" ? "text-warning-foreground" : "",
-        className,
-      )}
-    >
-      {m.short}
+    <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg font-display text-xs font-bold", PLATFORM_TEXT[platform], className)}>
+      {PLATFORM_META[platform].short}
     </div>
   );
 }
@@ -121,7 +120,7 @@ export function AccessDenied({ permission }: { permission?: Permission }) {
         <h2 className="text-lg font-semibold">Acesso restrito</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           O perfil <strong className="text-foreground">{role ? ROLE_LABELS[role] : "atual"}</strong> não tem permissão para esta área
-          {permission ? "" : ""}. Peça a um administrador para ajustar seu papel.
+. Peça a um administrador para ajustar seu papel.
         </p>
         <Button asChild className="mt-5" variant="outline">
           <Link to="/dashboard">Voltar ao painel</Link>
