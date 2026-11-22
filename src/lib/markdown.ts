@@ -25,7 +25,7 @@ export function mdToHtml(md: string): string {
         out.push("<ul>");
         list = "ul";
       }
-      out.push(`<li>${inline(ul[1])}</li>`);
+      out.push(`<li>${inline(ul[1] ?? "")}</li>`);
       continue;
     }
     if (ol) {
@@ -34,7 +34,7 @@ export function mdToHtml(md: string): string {
         out.push("<ol>");
         list = "ol";
       }
-      out.push(`<li>${inline(ol[1])}</li>`);
+      out.push(`<li>${inline(ol[1] ?? "")}</li>`);
       continue;
     }
     close();

@@ -164,11 +164,11 @@ function EditorBody({ agent, onClose, readOnly }: { agent: Agent; onClose: () =>
   const { updateAgent } = useAppStore();
   const [f, setF] = useState(agent);
   const [showKey, setShowKey] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "systemPrompt" | "webhookUrl" | "apiKeyRef", string>>>({});
   const set = <K extends keyof Agent>(k: K, v: Agent[K]) => setF((s) => ({ ...s, [k]: v }));
 
   function save() {
-    const e: Record<string, string> = {};
+    const e: Partial<Record<"name" | "systemPrompt" | "webhookUrl" | "apiKeyRef", string>> = {};
     if (!f.name.trim()) e.name = "Informe o nome do agente.";
     if (f.systemPrompt.trim().length < 20) e.systemPrompt = "As instruções devem ter ao menos 20 caracteres.";
     if (!/^https:\/\/.+/.test(f.webhookUrl)) e.webhookUrl = "Use uma URL HTTPS válida do webhook n8n.";
@@ -221,7 +221,7 @@ function EditorBody({ agent, onClose, readOnly }: { agent: Agent; onClose: () =>
                   <Label>Temperatura</Label>
                   <span className="font-mono text-xs">{f.temperature.toFixed(1)}</span>
                 </div>
-                <Slider className="mt-3" min={0} max={1} step={0.1} value={[f.temperature]} onValueChange={([v]) => set("temperature", v)} />
+                <Slider className="mt-3" min={0} max={1} step={0.1} value={[f.temperature]} onValueChange={(v) => set("temperature", v[0] ?? 0)} />
               </div>
               <div>
                 <Label>Máx. tokens</Label>

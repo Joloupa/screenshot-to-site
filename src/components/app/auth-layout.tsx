@@ -65,7 +65,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
   );
 }
 
-export function FieldError({ message, id }: { message?: string; id?: string }) {
+export function FieldError({ message, id }: { message?: string | undefined; id?: string | undefined }) {
   if (!message) return null;
   return (
     <p id={id} role="alert" className="mt-1.5 text-xs font-medium text-destructive">

@@ -97,7 +97,7 @@ function useAppStoreValue() {
   useEffect(() => {
     if (!hydrated || !state.liveLogs || !state.sessionUserId) return;
     const t = setInterval(() => {
-      const tpl = LOG_POOL[rand(0, LOG_POOL.length - 1)];
+      const tpl = LOG_POOL[rand(0, LOG_POOL.length - 1)]!;
       addLog({
         agentId: tpl.agentId,
         level: tpl.level,
@@ -206,7 +206,7 @@ function useAppStoreValue() {
         statusCode: ok ? 200 : log.statusCode,
         executionMs: rand(300, 2400),
         workflow: log.workflow,
-        payload: { ...log.payload, attempt: Number(log.payload.attempt ?? 1) + 1, retry_of: log.id },
+        payload: { ...log.payload, attempt: Number(log.payload["attempt"] ?? 1) + 1, retry_of: log.id },
       });
       if (ok) updateAgent(log.agentId, { status: "active" });
       return ok;
