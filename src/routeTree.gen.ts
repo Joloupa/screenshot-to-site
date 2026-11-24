@@ -16,7 +16,9 @@ import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AuthenticatedAgentesRouteImport } from './routes/_authenticated.agentes'
+import { Route as AuthenticatedAprovacoesRouteImport } from './routes/_authenticated.aprovacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
+import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated.estudio'
 import { Route as AuthenticatedIntegracoesRouteImport } from './routes/_authenticated.integracoes'
 import { Route as AuthenticatedMonitoramentoRouteImport } from './routes/_authenticated.monitoramento'
 import { Route as AuthenticatedPesquisaRouteImport } from './routes/_authenticated.pesquisa'
@@ -55,9 +57,19 @@ const AuthenticatedAgentesRoute = AuthenticatedAgentesRouteImport.update({
   path: '/agentes',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAprovacoesRoute = AuthenticatedAprovacoesRouteImport.update({
+  id: '/aprovacoes',
+  path: '/aprovacoes',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedEstudioRoute = AuthenticatedEstudioRouteImport.update({
+  id: '/estudio',
+  path: '/estudio',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedIntegracoesRoute =
@@ -85,7 +97,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/agentes': typeof AuthenticatedAgentesRoute
+  '/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/estudio': typeof AuthenticatedEstudioRoute
   '/integracoes': typeof AuthenticatedIntegracoesRoute
   '/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
@@ -97,7 +111,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/agentes': typeof AuthenticatedAgentesRoute
+  '/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/estudio': typeof AuthenticatedEstudioRoute
   '/integracoes': typeof AuthenticatedIntegracoesRoute
   '/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
@@ -111,7 +127,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/_authenticated/agentes': typeof AuthenticatedAgentesRoute
+  '/_authenticated/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/integracoes': typeof AuthenticatedIntegracoesRoute
   '/_authenticated/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/_authenticated/pesquisa': typeof AuthenticatedPesquisaRoute
@@ -125,7 +143,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/agentes'
+    | '/aprovacoes'
     | '/dashboard'
+    | '/estudio'
     | '/integracoes'
     | '/monitoramento'
     | '/pesquisa'
@@ -137,7 +157,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/agentes'
+    | '/aprovacoes'
     | '/dashboard'
+    | '/estudio'
     | '/integracoes'
     | '/monitoramento'
     | '/pesquisa'
@@ -150,7 +172,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/_authenticated/agentes'
+    | '/_authenticated/aprovacoes'
     | '/_authenticated/dashboard'
+    | '/_authenticated/estudio'
     | '/_authenticated/integracoes'
     | '/_authenticated/monitoramento'
     | '/_authenticated/pesquisa'
@@ -216,11 +240,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAgentesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/aprovacoes': {
+      id: '/_authenticated/aprovacoes'
+      path: '/aprovacoes'
+      fullPath: '/aprovacoes'
+      preLoaderRoute: typeof AuthenticatedAprovacoesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/estudio': {
+      id: '/_authenticated/estudio'
+      path: '/estudio'
+      fullPath: '/estudio'
+      preLoaderRoute: typeof AuthenticatedEstudioRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/integracoes': {
@@ -249,7 +287,9 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAgentesRoute: typeof AuthenticatedAgentesRoute
+  AuthenticatedAprovacoesRoute: typeof AuthenticatedAprovacoesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedIntegracoesRoute: typeof AuthenticatedIntegracoesRoute
   AuthenticatedMonitoramentoRoute: typeof AuthenticatedMonitoramentoRoute
   AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
@@ -257,7 +297,9 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAgentesRoute: AuthenticatedAgentesRoute,
+  AuthenticatedAprovacoesRoute: AuthenticatedAprovacoesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedIntegracoesRoute: AuthenticatedIntegracoesRoute,
   AuthenticatedMonitoramentoRoute: AuthenticatedMonitoramentoRoute,
   AuthenticatedPesquisaRoute: AuthenticatedPesquisaRoute,
