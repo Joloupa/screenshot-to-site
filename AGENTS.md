@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep simulated domain state in the React context store and browser-safe rule modules; this separates UI validation from future persistence.
+- Authentication and integrations in the current prototype are simulations, not production security boundaries; never enter real credentials or API keys in mock settings.
+- All content pages use TanStack file routes under the authenticated layout, with leaf metadata; this preserves typed navigation and shared shell.
+- Approval and publication eligibility are governed by rule modules and covered by concrete tests; this prevents UI actions from bypassing review gates.

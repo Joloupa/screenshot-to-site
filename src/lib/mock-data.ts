@@ -154,7 +154,8 @@ const LOG_TEMPLATES: { agentId: string; level: AgentLog["level"]; message: strin
 export const LOG_POOL = LOG_TEMPLATES;
 
 export const SEED_LOGS: AgentLog[] = Array.from({ length: 28 }, (_, i) => {
-  const t = LOG_TEMPLATES[(i * 7) % LOG_TEMPLATES.length]!;
+  const t = LOG_TEMPLATES[(i * 7) % LOG_TEMPLATES.length];
+  if (!t) throw new Error("Missing log template");
   return {
     id: `log_seed_${i}`,
     agentId: t.agentId,
@@ -201,7 +202,7 @@ export function imageFor(query: string) {
   if (/relógio|relogio|smartwatch|watch|fitness/.test(q)) return smartwatch;
   if (/garrafa|térmica|termica|copo|squeeze|cozinha/.test(q)) return garrafa;
   if (/lumin|led|lamp|abajur|casa|decor/.test(q)) return luminaria;
-  return PRODUCT_IMAGES[hash(q) % PRODUCT_IMAGES.length]!;
+  return PRODUCT_IMAGES[hash(q) % PRODUCT_IMAGES.length] ?? fone;
 }
 
 function titleCase(s: string) {
@@ -218,16 +219,16 @@ export function generateResults(query: string): ProductResult[] {
   const h = hash(query);
   const img = imageFor(query);
   return Array.from({ length: 6 }, (_, i) => {
-    const seed = (h >> i) + i * 97;
+    const seed = (h >>> i) + i * 97;
     const price = 39 + (seed % 320) + ((seed % 100) / 100);
     const demand = 45 + ((seed * 13) % 54);
     const trendBase = 30 + (seed % 40);
     return {
       id: `prd_${h}_${i}`,
-      name: `${base} ${SUFFIXES[i % SUFFIXES.length]!}`,
-      source: SOURCES[(seed + i) % SOURCES.length]!,
+      name: `${base} ${SUFFIXES[i % SUFFIXES.length] ?? "Pro"}`,
+      source: SOURCES[(seed + i) % SOURCES.length] ?? "shopee",
       url: `https://www.${["shopee.com.br", "mercadolivre.com.br", "amazon.com.br"][(seed + i) % 3]}/${base.toLowerCase().replace(/\s+/g, "-")}-${i}`,
-      image: PRODUCT_IMAGES[(PRODUCT_IMAGES.indexOf(img) + (i % 2 === 0 ? 0 : i)) % PRODUCT_IMAGES.length]!,
+      image: img,
       price: Math.round(price * 100) / 100,
       rating: Math.round((3.6 + ((seed % 14) / 10)) * 10) / 10,
       reviews: 120 + ((seed * 7) % 9800),
@@ -240,9 +241,10 @@ export function generateResults(query: string): ProductResult[] {
 }
 
 export function buildSummary(query: string, results: ProductResult[]): string {
-  const top = results[0]!;
+  const top = results[0];
+  if (!top) return "Nenhum produto encontrado.";
   const avg = results.reduce((s, r) => s + r.price, 0) / results.length;
-  const rising = top.trend[top.trend.length - 1] > top.trend[0];
+  const rising = (top.trend.at(-1) ?? 0) > (top.trend[0] ?? 0);
   return `"${query}" apresenta ${rising ? "tendência de alta" : "demanda estável"} nas últimas 12 semanas, com volume estimado de ${new Intl.NumberFormat("pt-BR").format(top.searchVolume)} buscas/mês. O ticket médio é de R$ ${avg.toFixed(2).replace(".", ",")} e a melhor oportunidade é "${top.name}" (${top.commissionPct}% de comissão, nota ${top.rating}). Recomendação: priorizar vídeos curtos com demonstração de uso e prova social.`;
 }
 
@@ -272,7 +274,7 @@ export const SEED_CONTENTS: Content[] = [
     id: "ct_fone",
     params: {
       title: "Fone ANC — Black Friday",
-      productId: seedResults[0]!.id,
+      productId: seedResults[0]?.id ?? null,
       tone: "Persuasivo",
       audience: "Jovens 18–30 que trabalham remoto e usam transporte público",
       objective: "Vendas",

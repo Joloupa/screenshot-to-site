@@ -14,7 +14,7 @@ const AGENTS = [
   { icon: Bot, label: "Analytics" },
 ];
 
-export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: string | undefined; children: ReactNode }) {
   const { theme, toggle } = useTheme();
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[1.05fr_1fr]">

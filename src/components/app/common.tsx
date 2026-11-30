@@ -34,12 +34,12 @@ export function PageHeader({
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-2xl border bg-card text-card-foreground shadow-card", className)}>{children}</div>;
+  return <div className={cn("min-w-0 rounded-lg border bg-card text-card-foreground shadow-card", className)}>{children}</div>;
 }
 
 export function PanelHeader({ title, description, actions, icon }: { title: string; description?: string; actions?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b px-5 py-4">
+    <div className="flex flex-wrap items-start justify-between gap-3 border-b px-5 py-4">
       <div className="flex items-start gap-3">
         {icon && <div className="mt-0.5 text-primary">{icon}</div>}
         <div>

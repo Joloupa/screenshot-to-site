@@ -57,7 +57,7 @@ function Dashboard() {
 
   const upcoming = publications
     .filter((p) => p.status === "scheduled" && p.scheduledFor)
-    .sort((a, b) => a.scheduledFor!.localeCompare(b.scheduledFor!))
+    .sort((a, b) => (a.scheduledFor ?? "").localeCompare(b.scheduledFor ?? ""))
     .slice(0, 4);
 
   return (
@@ -222,7 +222,7 @@ function Dashboard() {
                       <div className="truncate text-sm font-medium">{c?.params.title}</div>
                       <div className="text-xs text-muted-foreground">{acc?.accountName}</div>
                     </div>
-                    <div className="text-right font-mono text-xs">{fmtDateTime(p.scheduledFor!)}</div>
+                    <div className="text-right font-mono text-xs">{p.scheduledFor ? fmtDateTime(p.scheduledFor) : ""}</div>
                   </li>
                 );
               })}

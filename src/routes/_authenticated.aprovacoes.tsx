@@ -412,11 +412,12 @@ function VersionCompare({ content }: { content: Content }) {
     ...content.versions,
     { id: "current", number: content.versions.length + 1, caption: content.caption, script: content.script, hashtags: content.hashtags, changedBy: "Atual", note: "Versão atual", createdAt: content.updatedAt },
   ];
-  const [a, setA] = useState(versions.length > 1 ? versions[versions.length - 2]!.id : "current");
+  const [a, setA] = useState(versions.length > 1 ? (versions.at(-2)?.id ?? "current") : "current");
   const [b, setB] = useState("current");
   if (versions.length < 2) return <p className="text-sm text-muted-foreground">Apenas uma versão disponível.</p>;
-  const va = versions.find((v) => v.id === a)!;
-  const vb = versions.find((v) => v.id === b)!;
+  const va = versions.find((v) => v.id === a);
+  const vb = versions.find((v) => v.id === b);
+  if (!va || !vb) return null;
   const Picker = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className="h-8 text-xs">

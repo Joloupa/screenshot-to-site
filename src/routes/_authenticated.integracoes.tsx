@@ -183,7 +183,7 @@ function OAuthDialog({ account, onClose }: { account: SocialAccount | null; onCl
               <div className="space-y-4">
                 <p className="text-sm text-muted-foreground">Venda Inteligente com IA está solicitando permissão para:</p>
                 <ul className="space-y-2">
-                  {SCOPES[meta.kind].map((s) => (
+                  {(SCOPES[meta.kind] ?? []).map((s) => (
                     <li key={s} className="flex items-center gap-2 text-sm">
                       <CheckCircle2 className="size-4 text-success" /> {s}
                     </li>

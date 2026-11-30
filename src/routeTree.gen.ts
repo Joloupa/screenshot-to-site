@@ -16,12 +16,15 @@ import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AuthenticatedAgentesRouteImport } from './routes/_authenticated.agentes'
+import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated.analytics'
 import { Route as AuthenticatedAprovacoesRouteImport } from './routes/_authenticated.aprovacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
 import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated.estudio'
 import { Route as AuthenticatedIntegracoesRouteImport } from './routes/_authenticated.integracoes'
 import { Route as AuthenticatedMonitoramentoRouteImport } from './routes/_authenticated.monitoramento'
 import { Route as AuthenticatedPesquisaRouteImport } from './routes/_authenticated.pesquisa'
+import { Route as AuthenticatedPublicacoesRouteImport } from './routes/_authenticated.publicacoes'
+import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated.usuarios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +60,11 @@ const AuthenticatedAgentesRoute = AuthenticatedAgentesRouteImport.update({
   path: '/agentes',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedAprovacoesRoute = AuthenticatedAprovacoesRouteImport.update({
   id: '/aprovacoes',
   path: '/aprovacoes',
@@ -89,6 +97,17 @@ const AuthenticatedPesquisaRoute = AuthenticatedPesquisaRouteImport.update({
   path: '/pesquisa',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedPublicacoesRoute =
+  AuthenticatedPublicacoesRouteImport.update({
+    id: '/publicacoes',
+    path: '/publicacoes',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedUsuariosRoute = AuthenticatedUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -97,12 +116,15 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/agentes': typeof AuthenticatedAgentesRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/integracoes': typeof AuthenticatedIntegracoesRoute
   '/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
+  '/publicacoes': typeof AuthenticatedPublicacoesRoute
+  '/usuarios': typeof AuthenticatedUsuariosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,12 +133,15 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/agentes': typeof AuthenticatedAgentesRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/integracoes': typeof AuthenticatedIntegracoesRoute
   '/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
+  '/publicacoes': typeof AuthenticatedPublicacoesRoute
+  '/usuarios': typeof AuthenticatedUsuariosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,12 +152,15 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/_authenticated/agentes': typeof AuthenticatedAgentesRoute
+  '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/aprovacoes': typeof AuthenticatedAprovacoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/integracoes': typeof AuthenticatedIntegracoesRoute
   '/_authenticated/monitoramento': typeof AuthenticatedMonitoramentoRoute
   '/_authenticated/pesquisa': typeof AuthenticatedPesquisaRoute
+  '/_authenticated/publicacoes': typeof AuthenticatedPublicacoesRoute
+  '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -143,12 +171,15 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/agentes'
+    | '/analytics'
     | '/aprovacoes'
     | '/dashboard'
     | '/estudio'
     | '/integracoes'
     | '/monitoramento'
     | '/pesquisa'
+    | '/publicacoes'
+    | '/usuarios'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -157,12 +188,15 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/agentes'
+    | '/analytics'
     | '/aprovacoes'
     | '/dashboard'
     | '/estudio'
     | '/integracoes'
     | '/monitoramento'
     | '/pesquisa'
+    | '/publicacoes'
+    | '/usuarios'
   id:
     | '__root__'
     | '/'
@@ -172,12 +206,15 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/_authenticated/agentes'
+    | '/_authenticated/analytics'
     | '/_authenticated/aprovacoes'
     | '/_authenticated/dashboard'
     | '/_authenticated/estudio'
     | '/_authenticated/integracoes'
     | '/_authenticated/monitoramento'
     | '/_authenticated/pesquisa'
+    | '/_authenticated/publicacoes'
+    | '/_authenticated/usuarios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -240,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAgentesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/analytics': {
+      id: '/_authenticated/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/aprovacoes': {
       id: '/_authenticated/aprovacoes'
       path: '/aprovacoes'
@@ -282,27 +326,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPesquisaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/publicacoes': {
+      id: '/_authenticated/publicacoes'
+      path: '/publicacoes'
+      fullPath: '/publicacoes'
+      preLoaderRoute: typeof AuthenticatedPublicacoesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/usuarios': {
+      id: '/_authenticated/usuarios'
+      path: '/usuarios'
+      fullPath: '/usuarios'
+      preLoaderRoute: typeof AuthenticatedUsuariosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAgentesRoute: typeof AuthenticatedAgentesRoute
+  AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
   AuthenticatedAprovacoesRoute: typeof AuthenticatedAprovacoesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedIntegracoesRoute: typeof AuthenticatedIntegracoesRoute
   AuthenticatedMonitoramentoRoute: typeof AuthenticatedMonitoramentoRoute
   AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
+  AuthenticatedPublicacoesRoute: typeof AuthenticatedPublicacoesRoute
+  AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAgentesRoute: AuthenticatedAgentesRoute,
+  AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
   AuthenticatedAprovacoesRoute: AuthenticatedAprovacoesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedIntegracoesRoute: AuthenticatedIntegracoesRoute,
   AuthenticatedMonitoramentoRoute: AuthenticatedMonitoramentoRoute,
   AuthenticatedPesquisaRoute: AuthenticatedPesquisaRoute,
+  AuthenticatedPublicacoesRoute: AuthenticatedPublicacoesRoute,
+  AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

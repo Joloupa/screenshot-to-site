@@ -1,0 +1,21 @@
+import { describe,it,expect } from 'vitest';
+import { validateSignup,authenticate,checkResetToken } from '@/lib/auth-rules';
+import { can } from '@/lib/rbac';
+import { validateRejection,runCompliance } from '@/lib/compliance';
+import { scheduleError,publicationError } from '@/lib/publication-rules';
+import type { User } from '@/lib/types';
+const user:User={id:'u1',name:'Ana',email:'ana@teste.com',password:'123456',role:'admin',active:true,createdAt:'2026-11-16'};
+describe('Regras pedidas no briefing',()=>{
+ it('rejeita o e-mail existente@teste.com no cadastro',()=>{expect(validateSignup({name:'Ana',email:'existente@teste.com',password:'123456',confirm:'123456'},[]).email).toBe('Este e-mail já está cadastrado.');});
+ it('exige os quatro campos do cadastro',()=>{expect(Object.keys(validateSignup({name:'',email:'',password:'',confirm:''},[])).sort()).toEqual(['confirm','email','name','password']);});
+ it('exige confirmação de senha correspondente',()=>{expect(validateSignup({name:'Ana',email:'ana@teste.com',password:'123456',confirm:'654321'},[]).confirm).toBeDefined();});
+ it('não revela se o usuário existe ao negar login',()=>{expect(authenticate([user],'outro@teste.com','123456')).toEqual({ok:false,error:'E-mail ou senha incorretos'});expect(authenticate([user],user.email,'errada')).toEqual({ok:false,error:'E-mail ou senha incorretos'});});
+ it('identifica token expirado e inválido',()=>{expect(checkResetToken('expirado')).toBe('expired');expect(checkResetToken('qualquer')).toBe('invalid');expect(checkResetToken('valido')).toBe('valid');});
+ it('administrador gerencia usuários; os outros não',()=>{expect(can('admin','users.manage')).toBe(true);for(const r of ['operator','reviewer','viewer'] as const) expect(can(r,'users.manage')).toBe(false);});
+ it('revisor aprova e operador não',()=>{expect(can('reviewer','approvals.decide')).toBe(true);expect(can('operator','approvals.decide')).toBe(false);});
+ it('visualizador não cria nem publica',()=>{expect(can('viewer','content.create')).toBe(false);expect(can('viewer','publish.execute')).toBe(false);});
+ it('rejeição exige orientação',()=>{expect(validateRejection('')).toBe('A justificativa é obrigatória para rejeitar.');expect(validateRejection('Trocar a legenda por demonstração')).toBeNull();});
+ it('detecta hashtag proibida e diretriz vetada',()=>{const c=runCompliance({caption:'Produto barato',script:'',hashtags:['#follow4follow'],channel:'instagram_feed',brandGuidelines:'Evitar: barato'});expect(c.find(x=>x.id==='forbidden')?.status).toBe('fail');expect(c.find(x=>x.id==='brand')?.status).toBe('fail');});
+ it('agendamento deve ser futuro',()=>{expect(scheduleError('2026-11-16T10:00:00Z',Date.parse('2026-11-16T11:00:00Z'))).toBeDefined();expect(scheduleError('2026-11-16T12:00:00Z',Date.parse('2026-11-16T11:00:00Z'))).toBeNull();});
+ it('não publica sem conteúdo aprovado',()=>{expect(publicationError(undefined,undefined,'admin','u1')).toBe('Somente conteúdos aprovados podem ser publicados.');});
+});

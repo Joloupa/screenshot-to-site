@@ -53,7 +53,7 @@ function ResearchPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("keywords");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0]!);
+  const [category, setCategory] = useState(CATEGORIES[0] ?? "Eletrônicos");
   const [sources, setSources] = useState<PlatformType[]>(SOURCES);
   const [error, setError] = useState<string>();
   const [running, setRunning] = useState(false);
@@ -200,11 +200,12 @@ function ResearchPage() {
 
 function Synthesis({ research, streamed }: { research: Research; streamed: string | null }) {
   const r = research.results;
-  const top = r[0]!;
+  const top = r[0];
+  if (!top) return null;
   const prices = r.map((x) => x.price);
   const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
-  const first = top.trend[0]!;
-  const last = top.trend[top.trend.length - 1]!;
+  const first = (top.trend[0] ?? 1);
+  const last = (top.trend.at(-1) ?? 1);
   const growth = Math.round(((last - first) / first) * 100);
   const score = Math.round(r.reduce((s, x) => s + x.demandScore, 0) / r.length);
 

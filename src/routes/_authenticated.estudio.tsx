@@ -199,7 +199,7 @@ function Studio({ initial, productId, onNew }: { initial: Content | undefined; p
     mark(2, "done");
     mark(3, "running");
     await sleep(600);
-    setDraft((d) => ({ ...d, hashtags: out.hashtags, params: { ...d.params, cta: d.params.cta || out.caption.split("\n").at(-1)!.replace(/\*/g, "") } }));
+    setDraft((d) => ({ ...d, hashtags: out.hashtags, params: { ...d.params, cta: d.params.cta || (out.caption.split("\n").at(-1) ?? "").replace(/\*/g, "") } }));
     mark(3, "done");
     mark(4, "running");
     await sleep(700);

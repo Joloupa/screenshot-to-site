@@ -39,7 +39,8 @@ export function MediaManager({ value, onChange, readOnly, onAgent }: { value: Me
     setGenerating(true);
     onAgent?.();
     await sleep(2200);
-    const url = PRODUCT_IMAGES[Math.floor(Math.random() * PRODUCT_IMAGES.length)]!;
+    const url = PRODUCT_IMAGES[Math.floor(Math.random() * PRODUCT_IMAGES.length)];
+    if (!url) { setGenerating(false); return; }
     onChange([...value, { id: uid("md"), url, kind: "image", name: `ia-cena-${value.length + 1}.jpg`, origin: "ai" }]);
     setGenerating(false);
     toast.success("Agente de Vídeo gerou uma nova cena");

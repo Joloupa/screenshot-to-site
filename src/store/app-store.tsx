@@ -97,7 +97,8 @@ function useAppStoreValue() {
   useEffect(() => {
     if (!hydrated || !state.liveLogs || !state.sessionUserId) return;
     const t = setInterval(() => {
-      const tpl = LOG_POOL[rand(0, LOG_POOL.length - 1)]!;
+      const tpl = LOG_POOL[rand(0, LOG_POOL.length - 1)];
+      if (!tpl) return;
       addLog({
         agentId: tpl.agentId,
         level: tpl.level,
@@ -171,7 +172,8 @@ function useAppStoreValue() {
 
   const testAgent = useCallback(
     async (id: string) => {
-      const agent = ref.current.agents.find((a) => a.id === id)!;
+      const agent = ref.current.agents.find((a) => a.id === id);
+      if (!agent) return { ok: false, latency: 0, error: "Agente não encontrado" };
       const latency = rand(280, 2200);
       await sleep(Math.min(latency, 1800) + 400);
       const missingCreds = !agent.apiKeyRef.trim() || !/^https?:\/\//.test(agent.webhookUrl);
