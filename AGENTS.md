@@ -34,3 +34,4 @@ use the editor.
 - Authentication and integrations in the current prototype are simulations, not production security boundaries; never enter real credentials or API keys in mock settings.
 - All content pages use TanStack file routes under the authenticated layout, with leaf metadata; this preserves typed navigation and shared shell.
 - Approval and publication eligibility are governed by rule modules and covered by concrete tests; this prevents UI actions from bypassing review gates.
+- Recover missing saved product sources from recognized marketplace URLs during store hydration and use guarded platform metadata lookups; legacy mock data must not crash research views.

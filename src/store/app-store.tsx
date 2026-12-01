@@ -13,6 +13,7 @@ import {
   makeMetrics,
 } from "@/lib/mock-data";
 import { rand, sleep, uid } from "@/lib/sim";
+import { repairProductSource } from "@/lib/platform-rules";
 import type {
   Agent,
   AgentLog,
@@ -63,7 +64,14 @@ function useAppStoreValue() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setState({ ...initialState, ...JSON.parse(raw) });
+      if (raw) {
+        const restored: State = { ...initialState, ...JSON.parse(raw) };
+        restored.researches = restored.researches.map((research) => ({
+          ...research,
+          results: research.results.map(repairProductSource),
+        }));
+        setState(restored);
+      }
     } catch {
       /* ignora estado corrompido */
     }

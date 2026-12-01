@@ -1,5 +1,7 @@
 # Roadmap — Venda Inteligente com IA
 
+- [x] Corrigir fontes ausentes nas pesquisas salvas e verificar pesquisa/comparação sem tela em branco
+
 - [x] Design system (claro/escuro), shell do app, navegação por perfil
 - [x] E01 Cadastro, login/logout, recuperação de senha, RBAC (usuários)
 - [x] E02 Agentes (config, modelos/credenciais, teste), monitoramento de logs

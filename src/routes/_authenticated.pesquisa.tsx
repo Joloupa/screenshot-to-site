@@ -15,7 +15,8 @@ import { EmptyState, Guard, PageHeader, Panel, PanelHeader, PlatformMark, ScoreR
 import { AgentRun, StreamingCaret, type RunStep } from "@/components/app/agent-run";
 import { FieldError } from "@/components/app/auth-layout";
 import { useAppStore } from "@/store/app-store";
-import { PLATFORM_META, buildSummary, generateResults } from "@/lib/mock-data";
+import { buildSummary, generateResults } from "@/lib/mock-data";
+import { getPlatformMeta } from "@/lib/platform-rules";
 import { fmtBRL, fmtCompact, fmtNumber, sleep, streamText, timeAgo, uid } from "@/lib/sim";
 import { cn } from "@/lib/utils";
 import type { PlatformType, ProductResult, Research } from "@/lib/types";
@@ -70,7 +71,7 @@ function ResearchPage() {
     setError(undefined);
     setRunning(true);
     const base: RunStep[] = [
-      { agent: "Agente de Pesquisa", label: `Coletando produtos em ${sources.map((s) => PLATFORM_META[s].label).join(", ")}`, state: "pending" },
+      { agent: "Agente de Pesquisa", label: `Coletando produtos em ${sources.map((s) => getPlatformMeta(s).label).join(", ")}`, state: "pending" },
       { agent: "Agente de Pesquisa", label: "Normalizando preços, avaliações e comissões", state: "pending" },
       { agent: "Agente Analista", label: "Cruzando volume de busca e sazonalidade", state: "pending" },
       { agent: "Agente Analista", label: "Calculando score de atratividade", state: "pending" },
@@ -151,7 +152,7 @@ function ResearchPage() {
               {SOURCES.map((s) => (
                 <label key={s} className="flex items-center gap-2">
                   <Checkbox checked={sources.includes(s)} onCheckedChange={() => setSources((x) => (x.includes(s) ? x.filter((y) => y !== s) : [...x, s]))} />
-                  {PLATFORM_META[s].label}
+                  {getPlatformMeta(s).label}
                 </label>
               ))}
             </div>
@@ -316,7 +317,7 @@ function Comparison({ research, onCampaign, canCreate }: { research: Research; o
             <SelectItem value="all">Todas as fontes</SelectItem>
             {SOURCES.map((s) => (
               <SelectItem key={s} value={s}>
-                {PLATFORM_META[s].label}
+                {getPlatformMeta(s).label}
               </SelectItem>
             ))}
           </SelectContent>
@@ -366,7 +367,7 @@ function Comparison({ research, onCampaign, canCreate }: { research: Research; o
                 <td className="px-3 py-3">
                   <div className="flex items-center gap-2">
                     <PlatformMark platform={p.source} className="size-6 rounded-md text-[9px]" />
-                    <span className="text-xs">{PLATFORM_META[p.source].label}</span>
+                    <span className="text-xs">{getPlatformMeta(p.source).label}</span>
                   </div>
                 </td>
                 <td className="px-3 py-3 text-right font-mono">{fmtBRL(p.price)}</td>
@@ -417,7 +418,7 @@ function Comparison({ research, onCampaign, canCreate }: { research: Research; o
                 <div key={p.id} className="rounded-xl border p-3">
                   <img src={p.image} alt={p.name} className="aspect-square w-full rounded-lg object-cover" loading="lazy" width={300} height={300} />
                   <div className="mt-2 text-sm font-semibold">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{PLATFORM_META[p.source].label}</div>
+                  <div className="text-xs text-muted-foreground">{getPlatformMeta(p.source).label}</div>
                   <dl className="mt-3 space-y-1.5 text-xs">
                     {[
                       ["Preço", fmtBRL(p.price), best((x) => -x.price)],

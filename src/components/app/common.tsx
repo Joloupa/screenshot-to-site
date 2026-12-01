@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { PLATFORM_META } from "@/lib/mock-data";
+import { getPlatformMeta } from "@/lib/platform-rules";
 import type { AgentStatus, ApprovalStatus, LogLevel, PlatformType } from "@/lib/types";
 import { useAppStore } from "@/store/app-store";
 import type { Permission } from "@/lib/rbac";
@@ -104,7 +104,7 @@ const PLATFORM_TEXT: Record<PlatformType, string> = {
 export function PlatformMark({ platform, className }: { platform: PlatformType; className?: string }) {
   return (
     <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg font-display text-xs font-bold", PLATFORM_TEXT[platform], className)}>
-      {PLATFORM_META[platform].short}
+      {getPlatformMeta(platform).short}
     </div>
   );
 }
